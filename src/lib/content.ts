@@ -62,8 +62,8 @@ export const business = {
   facebook: "https://www.facebook.com/asifladiestailor/",
   mapLink: shops[0].mapLink,
   coverage: "Lyari, PECHS & nearby Karachi areas",
-  logo: "/images/logo.png",
-  banner: "/images/banner.png",
+  logo: "/images/logo.jpg",
+  banner: "/images/banner.jpg",
   taglineEn: "Stitching Your Style",
   taglineUr: "آپ کا اسٹائل، ہماری سلائی",
   /** Family ladies-tailoring heritage */

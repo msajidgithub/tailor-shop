@@ -19,14 +19,22 @@ Edit shops in [`src/lib/content.ts`](src/lib/content.ts).
 
 ```bash
 npm install
+npx prisma migrate dev
+npm run db:seed
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
+### Admin (Phase 0)
+
+- URL: [http://localhost:3000/admin](http://localhost:3000/admin)
+- Login: `admin` / `Demo123@`
+- Local DB: SQLite via `DATABASE_URL` in `.env` (see `.env.example`)
+
 ## Features (v1)
 
-- Attractive brand landing page (navy / gold / magenta)
+- Attractive brand landing page (charcoal / white stitch / steel)
 - EN ↔ اردو language toggle with RTL
 - Services, pickup & delivery, gallery, visit/map
 - Booking form opens WhatsApp with a prefilled message
@@ -41,6 +49,18 @@ The form uses a stable `BookingPayload` in `src/lib/content.ts`. Later you can:
 3. Keep WhatsApp as an optional notify
 
 See comments in [`src/components/BookingForm.tsx`](src/components/BookingForm.tsx) and [`src/lib/whatsapp.ts`](src/lib/whatsapp.ts).
+
+## Admin product docs (Tailorix → do-some)
+
+We audited Technomide **Tailorix** (https://dressyideas.technomide.com/) as a feature reference to build our **own** shop admin inside this project (not a dependency on Tailorix).
+
+| Doc | Description |
+|-----|-------------|
+| [docs/INDEX.md](docs/INDEX.md) | Documentation entry point |
+| [docs/TAILORIX-FEATURE-SPEC.md](docs/TAILORIX-FEATURE-SPEC.md) | Full module / field / flow audit |
+| [docs/GAP-ANALYSIS.md](docs/GAP-ANALYSIS.md) | Marketing site vs full shop ERP |
+| [docs/REBUILD-ROADMAP.md](docs/REBUILD-ROADMAP.md) | Phased `/admin` rebuild plan |
+| [docs/Tailorix-to-do-some-Documentation.docx](docs/Tailorix-to-do-some-Documentation.docx) | Combined Word export |
 
 ## Deploy
 

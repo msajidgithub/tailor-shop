@@ -1,0 +1,235 @@
+// Local MVP uses SQLite so you can run without Postgres.
+// Switch provider to "postgresql" + DATABASE_URL for production.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMINISTRATOR
+  MANAGER
+  CASHIER
+  STAFF
+  CUTTER
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum OrderStatus {
+  CONFIRMED
+  IN_PRODUCTION
+  READY
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CASH
+  BANK_TRANSFER
+  CARD
+  CHEQUE
+  OTHER
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String?
+  username     String     @unique
+  passwordHash String
+  role         Role       @default(STAFF)
+  status       UserStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  activityLogs ActivityLog[]
+  payments     Payment[]    @relation("ReceivedBy")
+}
+
+model Shop {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  labelEn         String
+  labelUr         String?
+  addressLine1    String
+  addressLine2    String?
+  city            String
+  phoneDisplay    String
+  phoneTel        String
+  whatsappDigits  String
+  mapLink         String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  orders Order[]
+}
+
+model Customer {
+  id           String   @id @default(cuid())
+  name         String
+  phone        String
+  address      String?
+  registeredAt DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  orders Order[]
+
+  @@index([phone])
+  @@index([name])
+}
+
+model GarmentCategory {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sizes              CategorySize[]
+  measurementDefaults MeasurementDefault[]
+  stitchingRate      StitchingRate?
+  orderItems         OrderItem[]
+}
+
+model CategorySize {
+  id         String @id @default(cuid())
+  categoryId String
+  label      String
+  sortOrder  Int    @default(0)
+
+  category GarmentCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, label])
+}
+
+model MeasurementDefault {
+  id         String @id @default(cuid())
+  categoryId String
+  sizeLabel  String
+  fieldKey   String
+  fieldLabel String
+  value      Float
+  sortOrder  Int    @default(0)
+
+  category GarmentCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, sizeLabel, fieldKey])
+  @@index([categoryId, sizeLabel])
+}
+
+model StitchingRate {
+  id         String   @id @default(cuid())
+  categoryId String   @unique
+  ratePkr    Int
+  updatedAt  DateTime @updatedAt
+
+  category GarmentCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+}
+
+model AdditionalCharge {
+  id        String   @id @default(cuid())
+  title     String
+  charges   Int
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orderItemCharges OrderItemCharge[]
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  orderNumber   Int         @unique
+  customerId    String
+  shopId        String?
+  status        OrderStatus @default(CONFIRMED)
+  bookingDate   DateTime
+  deliveryDate  DateTime
+  totalAmount   Int         @default(0)
+  discount      Int         @default(0)
+  receivedAmount Int        @default(0)
+  balance       Int         @default(0)
+  notes         String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  customer Customer    @relation(fields: [customerId], references: [id])
+  shop     Shop?       @relation(fields: [shopId], references: [id])
+  items    OrderItem[]
+  payments Payment[]
+
+  @@index([status])
+  @@index([bookingDate])
+}
+
+model OrderItem {
+  id           String  @id @default(cuid())
+  orderId      String
+  categoryId   String
+  sizeLabel    String?
+  quantity     Int     @default(1)
+  unitRate     Int     @default(0)
+  lineTotal    Int     @default(0)
+  styleJson    String?
+  notes        String?
+  measurements String?
+
+  order      Order               @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  category   GarmentCategory     @relation(fields: [categoryId], references: [id])
+  charges    OrderItemCharge[]
+}
+
+model OrderItemCharge {
+  id                 String @id @default(cuid())
+  orderItemId        String
+  additionalChargeId String?
+  title              String
+  amount             Int
+
+  orderItem        OrderItem         @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  additionalCharge AdditionalCharge? @relation(fields: [additionalChargeId], references: [id])
+}
+
+model Payment {
+  id          String        @id @default(cuid())
+  orderId     String
+  amount      Int
+  method      PaymentMethod @default(CASH)
+  paidAt      DateTime      @default(now())
+  referenceNo String?
+  remarks     String?
+  receivedById String?
+  createdAt   DateTime      @default(now())
+
+  order      Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  receivedBy User? @relation("ReceivedBy", fields: [receivedById], references: [id])
+
+  @@index([paidAt])
+}
+
+model ActivityLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  module      String
+  action      String
+  recordId    String?
+  description String
+  ipAddress   String?
+  createdAt   DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([module])
+  @@index([createdAt])
+}

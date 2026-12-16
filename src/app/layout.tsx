@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Noto_Nastaliq_Urdu, Outfit } from "next/font/google";
+import { Cormorant_Garamond, Manrope, Noto_Nastaliq_Urdu } from "next/font/google";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -8,7 +8,7 @@ const display = Cormorant_Garamond({
   weight: ["500", "600", "700"],
 });
 
-const sans = Outfit({
+const sans = Manrope({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
