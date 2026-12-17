@@ -84,6 +84,14 @@ export const galleryItems = [
   },
 ] as const;
 
+/** Images for the customer “wardrobe” services strip (cycles if fewer than services). */
+export const serviceWardrobeImages = [
+  "/images/teal-ruffled-lattice-top.png",
+  "/images/stitched-dori-peeng-suit.png",
+  "/images/banner.jpg",
+  "/images/teal-ruffled-lattice-top.png",
+] as const;
+
 export const serviceTypes = [
   "stitching",
   "alteration",

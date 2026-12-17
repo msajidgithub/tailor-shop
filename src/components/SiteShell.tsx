@@ -12,10 +12,8 @@ import { PickupDelivery } from "./PickupDelivery";
 import { Services } from "./Services";
 import { StickyCta } from "./StickyCta";
 import { Testimonials } from "./Testimonials";
-import { TrustBar } from "./TrustBar";
 import { VisitUs } from "./VisitUs";
 import { WhatsAppFloat } from "./WhatsAppFloat";
-import { WhyUs } from "./WhyUs";
 
 export function SiteShell() {
   return (
@@ -23,10 +21,8 @@ export function SiteShell() {
       <Header />
       <main>
         <Hero />
-        <TrustBar />
-        <Heritage />
         <Services />
-        <WhyUs />
+        <Heritage />
         <PickupDelivery />
         <BookingForm />
         <Gallery />

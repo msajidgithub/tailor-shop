@@ -58,11 +58,15 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="admin-card">
-        <h2>Phase 0 ready</h2>
+        <h2>Rozana hisaab live</h2>
         <p>
-          Admin auth, shops, ladies garment masters, and dashboard shell are
-          live. Next: Customers → New Order wizard → Orders → Payments (Phase 1
-          MVP).
+          Daily cash &amp; kharcha:{" "}
+          <a href="/admin/daily" style={{ fontWeight: 700, textDecoration: "underline" }}>
+            /admin/daily
+          </a>
+          {" "}
+          — chai, fakir, staff advances, customer payments, deliveries with card
+          numbers. Next: full New Order wizard.
         </p>
       </div>
     </AdminShell>

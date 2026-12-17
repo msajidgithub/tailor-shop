@@ -12,11 +12,11 @@ export const en = {
   },
   hero: {
     brand: "Asif Ladies Tailors",
-    eyebrow: "40+ years of trusted ladies stitching",
-    headline: "Stitched with care for every occasion",
-    sub: "Lyari & PECHS shops · bridal, suits, alterations · pickup & delivery.",
-    ctaBook: "Book pickup",
-    ctaWhatsapp: "WhatsApp Shop 1",
+    eyebrow: "Ladies tailors, Karachi · since the 1980s",
+    headline: "Generations of careful craft",
+    sub: "Bridal, suits, and everyday wear — measured, cut, and finished around you.",
+    ctaBook: "Book an appointment",
+    ctaExplore: "Explore services",
   },
   trust: {
     years: "40+ years",
@@ -29,19 +29,34 @@ export const en = {
     fitLabel: "trial & finish",
   },
   heritage: {
-    yearsUnit: "years experience",
-    title: "40+ years of ladies stitching",
+    eyebrow: "Our story",
+    yearsUnit: "years of craft",
+    title: "Four decades of trust, stitch by stitch.",
     summary:
-      "Asif Ladies Tailors has served Karachi families for over four decades — from everyday suits to bridal wear. With shops in Lyari and PECHS, we combine traditional craft, careful fittings, and modern pickup & delivery so every outfit feels made for you.",
-    points: [
-      "Trusted since the 1980s by neighbourhood families",
-      "Expert cutting, finishing & bridal work",
-      "Two shops + doorstep pickup & delivery",
+      "Founded for Karachi’s ladies and still family-run — from neighbourhood suits to bridal wear, every piece begins with your measurements.",
+    milestones: [
+      {
+        year: "1980s",
+        title: "The first shop",
+        desc: "Asif Ladies Tailors opens in Lyari — cutting tables, cloth stacks, and a promise of careful fit.",
+      },
+      {
+        year: "Growing",
+        title: "Neighbourhood trust",
+        desc: "Families return with daughters and sisters. Bridal work and everyday suits fill the books.",
+      },
+      {
+        year: "Today",
+        title: "Lyari & PECHS",
+        desc: "Two shops, the same craft — plus pickup and delivery for busy Karachi days.",
+      },
     ],
   },
   services: {
-    title: "Our services",
-    sub: "From everyday wear to bridal — measured, cut, and finished with precision.",
+    eyebrow: "The Asif wardrobe",
+    title: "Tailored for every part of life.",
+    sub: "From the everyday suit to the wedding aisle — each garment is measured and finished for you.",
+    explore: "Explore",
     items: [
       {
         title: "Shalwar Kameez & Suit",
@@ -136,8 +151,9 @@ export const en = {
     },
   },
   gallery: {
-    title: "Our work",
-    sub: "A glimpse of fabrics, finishes, and styles from the atelier.",
+    eyebrow: "From the workroom",
+    title: "Recent finishes.",
+    sub: "A glimpse of fabrics, cuts, and styles from our shops.",
     placeholders: [
       "Party wear",
       "Formal suit",
@@ -148,8 +164,9 @@ export const en = {
     ],
   },
   stories: {
-    title: "What customers say",
-    sub: "Real trust built over 40+ years in Karachi.",
+    eyebrow: "Client voices",
+    title: "What our customers say.",
+    sub: "Trust built over 40+ years in Karachi — in their own words.",
     items: [
       {
         quote:
@@ -194,8 +211,9 @@ export const en = {
     ],
   },
   visit: {
-    title: "Visit our shops",
-    sub: "Two locations in Karachi — walk in for measurements, fabric advice, and fittings.",
+    eyebrow: "The atelier",
+    title: "Welcome to our shops.",
+    sub: "Two Karachi locations — walk in for measurements, fabric advice, and fittings.",
     address: "Address",
     hours: "Hours",
     monSat: "Monday – Saturday",

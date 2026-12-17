@@ -16,6 +16,12 @@ export const adminNav: AdminNavGroup[] = [
     items: [{ href: "/admin", label: "Dashboard", ready: true }],
   },
   {
+    title: "Rozana hisaab",
+    items: [
+      { href: "/admin/daily", label: "Daily cash & kharcha", ready: true },
+    ],
+  },
+  {
     title: "Make to orders",
     items: [
       { href: "/admin/orders/new", label: "New Order", ready: false },

@@ -39,6 +39,14 @@ enum PaymentMethod {
   OTHER
 }
 
+/** Rozana hisaab — daily shop cash movements */
+enum DailyEntryType {
+  EXPENSE
+  CASH_OUT
+  INCOME
+  DELIVERY
+}
+
 model User {
   id           String     @id @default(cuid())
   name         String
@@ -52,6 +60,7 @@ model User {
 
   activityLogs ActivityLog[]
   payments     Payment[]    @relation("ReceivedBy")
+  dailyEntries DailyEntry[]
 }
 
 model Shop {
@@ -232,4 +241,32 @@ model ActivityLog {
 
   @@index([module])
   @@index([createdAt])
+}
+
+/**
+ * Rozana hisaab entry:
+ * - EXPENSE  → chai, khana, fakir, bill, misc
+ * - CASH_OUT → staff / person ne kitne paisay liye
+ * - INCOME   → kitne paisay aye (card/order # ke sath)
+ * - DELIVERY → customer ne kapray liye + card # + amount
+ */
+model DailyEntry {
+  id            String         @id @default(cuid())
+  entryDate     DateTime
+  type          DailyEntryType
+  category      String
+  amount        Int
+  personName    String?
+  cardNumber    String?
+  paymentMethod PaymentMethod  @default(CASH)
+  notes         String?
+  createdById   String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  createdBy User? @relation(fields: [createdById], references: [id])
+
+  @@index([entryDate])
+  @@index([type])
+  @@index([cardNumber])
 }

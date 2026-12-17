@@ -1,13 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { business, shops } from "@/lib/content";
-import { simpleWhatsAppUrl } from "@/lib/whatsapp";
+import { business } from "@/lib/content";
 import { useLanguage } from "./LanguageProvider";
 
 export function Hero() {
-  const { t, lang } = useLanguage();
-  const shop1 = shops[0];
+  const { t } = useLanguage();
 
   return (
     <section id="top" className="hero">
@@ -25,26 +23,16 @@ export function Hero() {
       </div>
 
       <div className="hero-content">
-        <p className="hero-eyebrow reveal">{t.hero.eyebrow}</p>
         <p className="hero-brand reveal">{t.hero.brand}</p>
         <h1 className="hero-headline reveal reveal-delay-1">{t.hero.headline}</h1>
+        <p className="hero-eyebrow reveal reveal-delay-2">{t.hero.eyebrow}</p>
         <p className="hero-sub reveal reveal-delay-2">{t.hero.sub}</p>
         <div className="hero-cta reveal reveal-delay-3">
-          <a className="btn btn-gold btn-lg" href="#book">
+          <a className="btn btn-ghost-border btn-lg" href="#book">
             {t.hero.ctaBook}
           </a>
-          <a
-            className="btn btn-outline btn-lg"
-            href={simpleWhatsAppUrl(
-              shop1.whatsappDigits,
-              lang === "ur"
-                ? "السلام علیکم! مجھے سلائی کی معلومات چاہییں۔"
-                : "Assalam o Alaikum! I would like stitching information.",
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t.hero.ctaWhatsapp}
+          <a className="btn btn-ghost-border btn-lg" href="#services">
+            {t.hero.ctaExplore}
           </a>
         </div>
       </div>

@@ -20,6 +20,7 @@ export function Gallery() {
     <section id="gallery" className="section gallery">
       <div className="section-inner">
         <header className="section-head">
+          <p className="section-eyebrow">{t.gallery.eyebrow}</p>
           <h2>{t.gallery.title}</h2>
           <p>{t.gallery.sub}</p>
         </header>

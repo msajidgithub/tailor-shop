@@ -11,6 +11,7 @@ export function VisitUs() {
     <section id="visit" className="section visit">
       <div className="section-inner visit-inner">
         <header className="section-head">
+          <p className="section-eyebrow">{t.visit.eyebrow}</p>
           <h2>{t.visit.title}</h2>
           <p>{t.visit.sub}</p>
         </header>
