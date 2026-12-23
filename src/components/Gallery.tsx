@@ -1,20 +1,25 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import Image from "next/image";
-import { galleryItems } from "@/lib/content";
+import {
+  galleryCategories,
+  galleryItems,
+  type GalleryCategory,
+} from "@/lib/content";
 import { useLanguage } from "./LanguageProvider";
-
-const accents = [
-  "accent-magenta",
-  "accent-navy",
-  "accent-gold",
-  "accent-rose",
-  "accent-deep",
-  "accent-wine",
-];
 
 export function Gallery() {
   const { t, lang } = useLanguage();
+  const [filter, setFilter] = useState<GalleryCategory>("all");
+
+  const items = useMemo(
+    () =>
+      filter === "all"
+        ? galleryItems
+        : galleryItems.filter((item) => item.category === filter),
+    [filter],
+  );
 
   return (
     <section id="gallery" className="section gallery">
@@ -24,8 +29,24 @@ export function Gallery() {
           <h2>{t.gallery.title}</h2>
           <p>{t.gallery.sub}</p>
         </header>
+
+        <div className="gallery-filters" role="tablist" aria-label={t.gallery.title}>
+          {galleryCategories.map((key) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={filter === key}
+              className={`gallery-filter${filter === key ? " is-active" : ""}`}
+              onClick={() => setFilter(key)}
+            >
+              {t.gallery.filters[key]}
+            </button>
+          ))}
+        </div>
+
         <ul className="gallery-grid">
-          {galleryItems.map((item) => (
+          {items.map((item) => (
             <li key={item.src} className="gallery-tile gallery-tile-photo">
               <Image
                 src={item.src}
@@ -37,16 +58,6 @@ export function Gallery() {
               <span>{lang === "ur" ? item.labelUr : item.labelEn}</span>
             </li>
           ))}
-          {t.gallery.placeholders
-            .slice(galleryItems.length)
-            .map((label, i) => (
-              <li
-                key={label}
-                className={`gallery-tile ${accents[(i + galleryItems.length) % accents.length]}`}
-              >
-                <span>{label}</span>
-              </li>
-            ))}
         </ul>
       </div>
     </section>

@@ -16,8 +16,8 @@ export type Shop = {
 export const shops: Shop[] = [
   {
     id: "lyari",
-    labelEn: "Shop 1 — Lyari",
-    labelUr: "دکان ۱ — لیاری",
+    labelEn: "Shop 1 — Old City Areas",
+    labelUr: "دکان ۱ — اولڈ سٹی ایریاز",
     line1: "Shop no 6, Al-Hayat Market",
     line2: "Suleman Azad Rd, Agra Taj Colony New Karli",
     city: "Karachi 75660, Pakistan",
@@ -61,7 +61,7 @@ export const business = {
   },
   facebook: "https://www.facebook.com/asifladiestailor/",
   mapLink: shops[0].mapLink,
-  coverage: "Lyari, PECHS & nearby Karachi areas",
+  coverage: "Old City Areas, PECHS & nearby Karachi areas",
   logo: "/images/logo.jpg",
   banner: "/images/banner.jpg",
   taglineEn: "Stitching Your Style",
@@ -70,26 +70,115 @@ export const business = {
   yearsInBusiness: 40,
 } as const;
 
-/** Real gallery photos — add more files under public/images and list them here. */
+export const galleryCategories = ["all", "wedding", "party", "regular"] as const;
+export type GalleryCategory = (typeof galleryCategories)[number];
+
+/** Customer gallery — wedding / party / everyday finishes. */
 export const galleryItems = [
   {
-    src: "/images/teal-ruffled-lattice-top.png",
-    labelEn: "Teal ruffled lattice neckline",
-    labelUr: "ٹیال رفلیڈ لیٹس نیک لائن",
+    src: "/images/gallery/wedding-red-lehenga.webp",
+    category: "wedding",
+    labelEn: "Red bridal lehenga",
+    labelUr: "سرخ بریڈل لہنگا",
   },
   {
-    src: "/images/stitched-dori-peeng-suit.png",
-    labelEn: "Stitched dori peeng suit",
-    labelUr: "سلائی شدہ ڈوری پینگ سوٹ",
+    src: "/images/gallery/wedding-ivory-anarkali.webp",
+    category: "wedding",
+    labelEn: "Ivory embroidered anarkali",
+    labelUr: "آئیوری کڑھائی والی انارکلی",
+  },
+  {
+    src: "/images/gallery/wedding-maroon-velvet.webp",
+    category: "wedding",
+    labelEn: "Maroon velvet formal",
+    labelUr: "مہرون ویلوٹ فارمل",
+  },
+  {
+    src: "/images/gallery/wedding-blush-gharara.webp",
+    category: "wedding",
+    labelEn: "Blush gharara set",
+    labelUr: "ہلکا گلابی گھرارہ",
+  },
+  {
+    src: "/images/gallery/party-emerald-gharara.jpeg",
+    category: "party",
+    labelEn: "Emerald gharara suit",
+    labelUr: "ایمرلڈ گھرارہ سوٹ",
+  },
+  {
+    src: "/images/gallery/party-navy-gown.jpeg",
+    category: "party",
+    labelEn: "Navy embroidered gown",
+    labelUr: "نیوی کڑھائی والا گاؤن",
+  },
+  {
+    src: "/images/gallery/party-lilac-suit.jpeg",
+    category: "party",
+    labelEn: "Lilac party suit",
+    labelUr: "لیلک پارٹی سوٹ",
+  },
+  {
+    src: "/images/gallery/party-champagne-anarkali.jpeg",
+    category: "party",
+    labelEn: "Champagne anarkali",
+    labelUr: "شیمپین انارکلی",
+  },
+  {
+    src: "/images/gallery/regular-mint-embroidered.jpeg",
+    category: "regular",
+    labelEn: "Mint embroidered suit",
+    labelUr: "منٹ کڑھائی والا سوٹ",
+  },
+  {
+    src: "/images/gallery/regular-mustard-chikankari.jpeg",
+    category: "regular",
+    labelEn: "Mustard chikankari suit",
+    labelUr: "سرسوں چکن کاری سوٹ",
+  },
+  {
+    src: "/images/gallery/regular-sky-blue-kurta.jpeg",
+    category: "regular",
+    labelEn: "Sky blue everyday kurta",
+    labelUr: "آسمانی نیلا روزمرہ کرتہ",
+  },
+  {
+    src: "/images/gallery/regular-black-yellow-dress.jpeg",
+    category: "regular",
+    labelEn: "Black dress with yellow trim",
+    labelUr: "کالا لباس پیلی پٹی کے ساتھ",
+  },
+  {
+    src: "/images/gallery/regular-coral-embroidery.jpeg",
+    category: "regular",
+    labelEn: "Coral embroidered neckline",
+    labelUr: "کورل کڑھائی والا گلا",
+  },
+  {
+    src: "/images/gallery/regular-magenta-lattice.jpeg",
+    category: "regular",
+    labelEn: "Magenta lattice neckline",
+    labelUr: "میجنٹا لیٹس نیک لائن",
+  },
+  {
+    src: "/images/gallery/regular-peach-sequin.webp",
+    category: "regular",
+    labelEn: "Peach sequin placket",
+    labelUr: "آڑو سیکوئن پٹی",
+  },
+  {
+    src: "/images/gallery/regular-red-piping.webp",
+    category: "regular",
+    labelEn: "Red neckline with white piping",
+    labelUr: "سرخ گلا سفید پائپنگ کے ساتھ",
   },
 ] as const;
 
-/** Images for the customer “wardrobe” services strip (cycles if fewer than services). */
+/** Images for the customer “wardrobe” services strip. */
 export const serviceWardrobeImages = [
-  "/images/teal-ruffled-lattice-top.png",
-  "/images/stitched-dori-peeng-suit.png",
-  "/images/banner.jpg",
-  "/images/teal-ruffled-lattice-top.png",
+  "/images/gallery/regular-mint-embroidered.jpeg",
+  "/images/gallery/wedding-red-lehenga.webp",
+  "/images/gallery/regular-coral-embroidery.jpeg",
+  "/images/gallery/regular-black-yellow-dress.jpeg",
 ] as const;
 
 export const serviceTypes = [

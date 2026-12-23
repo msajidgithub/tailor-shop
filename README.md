@@ -1,6 +1,6 @@
 # Asif Ladies Tailors
 
-Bilingual (English / Urdu) marketing website for **Asif Ladies Tailors** — Lyari, Karachi — with pickup & delivery booking via WhatsApp.
+Bilingual (English / Urdu) marketing website for **Asif Ladies Tailors** — Old City Areas, Karachi — with pickup & delivery booking via WhatsApp.
 
 Facebook: [asifladiestailor](https://www.facebook.com/asifladiestailor/)
 
@@ -8,7 +8,7 @@ Facebook: [asifladiestailor](https://www.facebook.com/asifladiestailor/)
 
 | Field | Value |
 |-------|--------|
-| Shop 1 (Lyari) | Shop no 6, Al-Hayat Market, Suleman Azad Rd, Agra Taj Colony New Karli · **0321 2360150** |
+| Shop 1 (Old City Areas) | Shop no 6, Al-Hayat Market, Suleman Azad Rd, Agra Taj Colony New Karli · **0321 2360150** |
 | Shop 2 (PECHS) | Plot 903-904-C, Block-2 PECHS · **0348 0276736** |
 | Heritage | 40+ years |
 | Hours | Mon–Sat 9 AM–8 PM · Sun 10 AM–3 PM |

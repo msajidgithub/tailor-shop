@@ -22,7 +22,7 @@ export const en = {
     years: "40+ years",
     yearsLabel: "family craft",
     shops: "2 shops",
-    shopsLabel: "Lyari & PECHS",
+    shopsLabel: "Old City Areas & PECHS",
     pickup: "Pickup",
     pickupLabel: "& home delivery",
     fit: "Perfect fit",
@@ -38,7 +38,7 @@ export const en = {
       {
         year: "1980s",
         title: "The first shop",
-        desc: "Asif Ladies Tailors opens in Lyari — cutting tables, cloth stacks, and a promise of careful fit.",
+        desc: "Asif Ladies Tailors opens in Old City Areas — cutting tables, cloth stacks, and a promise of careful fit.",
       },
       {
         year: "Growing",
@@ -47,7 +47,7 @@ export const en = {
       },
       {
         year: "Today",
-        title: "Lyari & PECHS",
+        title: "Old City Areas & PECHS",
         desc: "Two shops, the same craft — plus pickup and delivery for busy Karachi days.",
       },
     ],
@@ -86,7 +86,7 @@ export const en = {
       },
       {
         title: "Two convenient shops",
-        desc: "Visit Lyari or PECHS — same care, same quality.",
+        desc: "Visit Old City Areas or PECHS — same care, same quality.",
       },
       {
         title: "Pickup & delivery",
@@ -102,6 +102,7 @@ export const en = {
     title: "Pickup & delivery",
     sub: "No need to visit the shop for every order — we come to you.",
     coverage: "Serving",
+    coverageArea: "Old City Areas, PECHS & nearby Karachi areas",
     steps: [
       {
         title: "Book online",
@@ -153,15 +154,13 @@ export const en = {
   gallery: {
     eyebrow: "From the workroom",
     title: "Recent finishes.",
-    sub: "A glimpse of fabrics, cuts, and styles from our shops.",
-    placeholders: [
-      "Party wear",
-      "Formal suit",
-      "Bridal detail",
-      "Everyday wear",
-      "Embroidery",
-      "Kids wear",
-    ],
+    sub: "Wedding, party, and everyday stitching from our shops.",
+    filters: {
+      all: "All",
+      wedding: "Wedding",
+      party: "Party",
+      regular: "Everyday",
+    },
   },
   stories: {
     eyebrow: "Client voices",
@@ -178,7 +177,7 @@ export const en = {
         quote:
           "Pickup saved me so much time. Fabric collected, suit delivered — no stress.",
         name: "Sana K.",
-        meta: "Pickup · Lyari",
+        meta: "Pickup · Old City Areas",
       },
       {
         quote:
@@ -198,7 +197,7 @@ export const en = {
       },
       {
         q: "Which shop should I contact?",
-        a: "Shop 1 Lyari: 0321 2360150 · Shop 2 PECHS: 0348 0276736. Choose the nearer shop or pick in the booking form.",
+        a: "Shop 1 Old City Areas: 0321 2360150 · Shop 2 PECHS: 0348 0276736. Choose the nearer shop or pick in the booking form.",
       },
       {
         q: "How long does stitching take?",
@@ -230,7 +229,7 @@ export const en = {
     whatsapp: "WhatsApp",
   },
   footer: {
-    tagline: "40+ years · Ladies stitching · Lyari & PECHS, Karachi",
+    tagline: "40+ years · Ladies stitching · Old City Areas & PECHS, Karachi",
     rights: "All rights reserved.",
   },
 };

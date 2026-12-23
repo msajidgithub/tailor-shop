@@ -21,13 +21,13 @@ const urdu = Noto_Nastaliq_Urdu({
 });
 
 export const metadata: Metadata = {
-  title: "Asif Ladies Tailors | 40+ Years | Lyari & PECHS, Karachi",
+  title: "Asif Ladies Tailors | 40+ Years | Old City Areas & PECHS, Karachi",
   description:
-    "40+ years of ladies stitching in Karachi. Two shops in Lyari & PECHS — bridal, suits, alterations, pickup & delivery.",
+    "40+ years of ladies stitching in Karachi. Two shops in Old City Areas & PECHS — bridal, suits, alterations, pickup & delivery.",
   openGraph: {
     title: "Asif Ladies Tailors — 40+ Years Experience",
     description:
-      "Trusted ladies tailoring since over four decades. Lyari & PECHS shops with pickup and delivery.",
+      "Trusted ladies tailoring since over four decades. Old City Areas & PECHS shops with pickup and delivery.",
     type: "website",
   },
 };

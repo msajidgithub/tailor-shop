@@ -23,17 +23,19 @@ export function Hero() {
       </div>
 
       <div className="hero-content">
-        <p className="hero-brand reveal">{t.hero.brand}</p>
-        <h1 className="hero-headline reveal reveal-delay-1">{t.hero.headline}</h1>
-        <p className="hero-eyebrow reveal reveal-delay-2">{t.hero.eyebrow}</p>
-        <p className="hero-sub reveal reveal-delay-2">{t.hero.sub}</p>
-        <div className="hero-cta reveal reveal-delay-3">
-          <a className="btn btn-ghost-border btn-lg" href="#book">
-            {t.hero.ctaBook}
-          </a>
-          <a className="btn btn-ghost-border btn-lg" href="#services">
-            {t.hero.ctaExplore}
-          </a>
+        <div className="hero-copy">
+          <p className="hero-brand reveal">{t.hero.brand}</p>
+          <h1 className="hero-headline reveal reveal-delay-1">{t.hero.headline}</h1>
+          <p className="hero-eyebrow reveal reveal-delay-2">{t.hero.eyebrow}</p>
+          <p className="hero-sub reveal reveal-delay-2">{t.hero.sub}</p>
+          <div className="hero-cta reveal reveal-delay-3">
+            <a className="btn btn-gold btn-lg" href="#book">
+              {t.hero.ctaBook}
+            </a>
+            <a className="btn btn-ghost-border btn-lg" href="#services">
+              {t.hero.ctaExplore}
+            </a>
+          </div>
         </div>
       </div>
     </section>

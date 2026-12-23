@@ -1,6 +1,5 @@
 "use client";
 
-import { business } from "@/lib/content";
 import { useLanguage } from "./LanguageProvider";
 
 export function PickupDelivery() {
@@ -13,7 +12,7 @@ export function PickupDelivery() {
           <h2>{t.pickup.title}</h2>
           <p>{t.pickup.sub}</p>
           <p className="coverage">
-            {t.pickup.coverage}: <strong>{business.coverage}</strong>
+            {t.pickup.coverage}: <strong>{t.pickup.coverageArea}</strong>
           </p>
         </header>
         <ol className="steps">

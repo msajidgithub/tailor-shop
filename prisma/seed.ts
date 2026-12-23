@@ -102,8 +102,8 @@ async function main() {
   const shops = [
     {
       slug: "lyari",
-      labelEn: "Shop 1 — Lyari",
-      labelUr: "دکان ۱ — لیاری",
+      labelEn: "Shop 1 — Old City Areas",
+      labelUr: "دکان ۱ — اولڈ سٹی ایریاز",
       addressLine1: "Shop no 6, Al-Hayat Market",
       addressLine2: "Suleman Azad Rd, Agra Taj Colony New Karli",
       city: "Karachi 75660, Pakistan",

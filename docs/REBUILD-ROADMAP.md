@@ -37,7 +37,7 @@ flowchart LR
 - [ ] Admin shell: sidebar matching module groups (Sales / Orders / Finance / …)  
 - [ ] Activity log table + write helper  
 - [ ] CSRF/session hardening on mutations  
-- [ ] Seed: admin user, two shops (Lyari, PECHS) from `content.ts`
+- [ ] Seed: admin user, two shops (Old City Areas, PECHS) from `content.ts`
 
 **Exit criteria:** Can sign in to `/admin` and see empty dashboard.
 
@@ -140,7 +140,7 @@ Only if the shops sell unstitched/ready stock meaningfully.
 - [ ] Full RBAC matrix (module × view/add/edit/delete)  
 - [ ] Complete activity logs UI  
 - [ ] Account settings  
-- [ ] Multi-shop filtering (Lyari vs PECHS) on orders/sales  
+- [ ] Multi-shop filtering (Old City Areas vs PECHS) on orders/sales  
 - [ ] Backups, staging, admin audit review  
 - [ ] Optional Urdu admin UI  
 - [ ] Optional WhatsApp Business API (beyond `wa.me`)
